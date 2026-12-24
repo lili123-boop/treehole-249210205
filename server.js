@@ -3,7 +3,7 @@ const { DatabaseSync } = require('node:sqlite');
 const path = require('path');
 
 const app = express();
-const STUDENT_ID = '249210205';
+const STUDENT_ID = '249210209';
 const PORT = process.env.APP_PORT || process.env.PORT || 8000;
 
 app.set('trust proxy', true);
@@ -21,6 +21,11 @@ CREATE TABLE IF NOT EXISTS messages (
   likes INTEGER NOT NULL DEFAULT 0
 )
 `);
+
+const cols = rawDb.prepare('PRAGMA table_info(messages)').all().map(c => c.name);
+if (!cols.includes('nickname')) rawDb.exec("ALTER TABLE messages ADD COLUMN nickname TEXT NOT NULL DEFAULT '匿名树洞'");
+if (!cols.includes('ip')) rawDb.exec("ALTER TABLE messages ADD COLUMN ip TEXT NOT NULL DEFAULT '未知'");
+if (!cols.includes('likes')) rawDb.exec("ALTER TABLE messages ADD COLUMN likes INTEGER NOT NULL DEFAULT 0");
 
 const db = {
   run(sql, params, cb) {
@@ -93,7 +98,6 @@ function normalizeProvince(raw) {
   if (!s) return '';
   if (/本地|内网|局域网|未知|保留|private/i.test(s)) return '本地';
 
-  // 只取省市字符串里的第一部分
   s = s.split(/[·\-\s,，]/)[0].trim();
 
   const special = {
@@ -130,7 +134,6 @@ async function resolveProvince(ip) {
   if (isPrivateIp(cleaned)) return '本地';
   if (provinceCache.has(cleaned)) return provinceCache.get(cleaned);
 
-  // 1) ip9.com.cn
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 2500);
@@ -139,14 +142,10 @@ async function resolveProvince(ip) {
     if (res.ok) {
       const data = await res.json();
       const p = normalizeProvince(data && data.data && (data.data.prov || data.data.province));
-      if (p) {
-        provinceCache.set(cleaned, p);
-        return p;
-      }
+      if (p) { provinceCache.set(cleaned, p); return p; }
     }
   } catch (e) {}
 
-  // 2) ipdatacloud
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 2500);
@@ -155,14 +154,10 @@ async function resolveProvince(ip) {
     if (res.ok) {
       const data = await res.json();
       const p = normalizeProvince(data && data.data && data.data.province);
-      if (p) {
-        provinceCache.set(cleaned, p);
-        return p;
-      }
+      if (p) { provinceCache.set(cleaned, p); return p; }
     }
   } catch (e) {}
 
-  // 3) useragentinfo
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 2500);
@@ -171,14 +166,10 @@ async function resolveProvince(ip) {
     if (res.ok) {
       const data = await res.json();
       const p = normalizeProvince(data && data.province);
-      if (p) {
-        provinceCache.set(cleaned, p);
-        return p;
-      }
+      if (p) { provinceCache.set(cleaned, p); return p; }
     }
   } catch (e) {}
 
-  // 4) pconline (GBK)
   try {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 2500);
@@ -189,10 +180,7 @@ async function resolveProvince(ip) {
       const text = new TextDecoder('gbk').decode(buf);
       const data = JSON.parse(text);
       const p = normalizeProvince(data && data.pro);
-      if (p) {
-        provinceCache.set(cleaned, p);
-        return p;
-      }
+      if (p) { provinceCache.set(cleaned, p); return p; }
     }
   } catch (e) {}
 
@@ -255,4 +243,3 @@ app.get('/health', (req, res) => res.send('ok'));
 app.listen(PORT, () => {
   console.log('本地访问: http://localhost:' + PORT + '/' + STUDENT_ID + '/');
 });
-

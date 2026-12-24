@@ -108,7 +108,7 @@ submitBtn.addEventListener('click', async () => {
     if (!res.ok) throw new Error(data.error || '发布失败');
     contentEl.value = '';
     countEl.textContent = '0 / 500';
-    showToast('发布成功 ✨');
+    showToast('留言成功 ✨');
     await loadMessages();
     await loadMyIp();
   } catch (e) {
@@ -120,3 +120,4 @@ submitBtn.addEventListener('click', async () => {
 
 loadMyIp();
 loadMessages();
+

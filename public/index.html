@@ -3,63 +3,66 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <base href="/249210205/" />
-  <title>🍓 奶油树洞 · 249210205</title>
-  <link rel="stylesheet" href="./style.css?v=5" />
+  <base href="/249210209/" />
+  <title>🌻 暖阳树洞 · 249210209</title>
+  <link rel="stylesheet" href="./style.css?v=6" />
 </head>
 <body>
+  <div class="sun-glow"></div>
   <div class="bg-deco">
     <span class="deco cloud c1"></span>
     <span class="deco cloud c2"></span>
     <span class="deco cloud c3"></span>
-    <span class="deco emoji e1">🌸</span>
-    <span class="deco emoji e2">🍓</span>
-    <span class="deco emoji e3">🎀</span>
-    <span class="deco emoji e4">✨</span>
-    <span class="deco emoji e5">🐰</span>
+    <span class="deco emoji e1">🌻</span>
+    <span class="deco emoji e2">☀️</span>
+    <span class="deco emoji e3">🧸</span>
+    <span class="deco emoji e4">🍯</span>
+    <span class="deco emoji e5">🌼</span>
+    <span class="deco emoji e6">✨</span>
     <span class="deco bubble b1"></span>
     <span class="deco bubble b2"></span>
   </div>
 
   <main class="app">
     <header class="hero">
-      <div class="hero-badge">🐰 今日份的温柔已送达</div>
-      <h1>奶油树洞</h1>
-      <p class="subtitle">把悄悄话装进糖果罐里 ✨</p>
+      <div class="hero-badge">☀️ 暖洋洋的秘密基地</div>
+      <h1>暖阳树洞</h1>
+      <p class="subtitle">把悄悄话晒成暖融融的回忆 🍯</p>
     </header>
 
     <section class="composer card">
       <div class="composer-head">
-        <h2>📝 写一封悄悄话</h2>
+        <h2>📝 写一封暖阳悄悄话</h2>
         <span class="hint">昵称 · 留言 · 省份自动获取</span>
       </div>
 
       <div class="form-row">
         <div class="field">
           <label for="nickname">🍬 昵称</label>
-          <input id="nickname" type="text" maxlength="20" placeholder="起个可爱的名字吧（默认匿名树洞）" />
+          <input id="nickname" type="text" maxlength="20" placeholder="起个温暖的名字吧（默认匿名树洞）" />
         </div>
         <div class="field">
-          <label>☁️ 当前省份（自动获取）</label>
+          <label>☀️ 当前省份（自动获取）</label>
           <div id="ipPreview" class="ip-auto-box">自动获取省份中...</div>
         </div>
       </div>
 
       <label class="sr-only" for="content">留言内容</label>
-      <textarea id="content" maxlength="500" placeholder="今天有什么开心或难过的事呀？"></textarea>
+      <textarea id="content" maxlength="500" placeholder="今天有什么想分享的开心或心事呀？"></textarea>
 
       <div class="composer-bar">
         <span id="count">0 / 500</span>
-        <button id="submitBtn" class="primary-btn" type="button">放进糖果罐 🍬</button>
+        <button id="submitBtn" class="primary-btn" type="button">留言</button>
       </div>
     </section>
 
     <section class="list" id="messageList">
-      <div class="empty">正在打开糖果罐...</div>
+      <div class="empty">正在加载树洞...</div>
     </section>
   </main>
 
   <div id="toast" class="toast"></div>
-  <script src="./app.js?v=5"></script>
+  <script src="./app.js?v=6"></script>
 </body>
 </html>
+
