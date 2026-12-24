@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>校园树洞</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <h1>🌳 校园树洞</h1>
+      <p class="subtitle">把想说的话留在这里，匿名但真诚。</p>
+    </header>
+    <section class="composer card">
+      <textarea id="content" maxlength="500" placeholder="写下你的树洞内容..."></textarea>
+      <div class="composer-bar">
+        <span id="count">0 / 500</span>
+        <button id="submitBtn" class="primary-btn">发布树洞</button>
+      </div>
+    </section>
+    <section class="list" id="messageList">
+      <div class="empty">正在加载树洞...</div>
+    </section>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

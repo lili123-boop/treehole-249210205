@@ -1,0 +1,12 @@
+﻿{
+  "name": "treehole-249210205",
+  "version": "1.0.0",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
